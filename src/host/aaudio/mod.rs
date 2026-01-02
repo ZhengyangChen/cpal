@@ -276,7 +276,8 @@ fn configure_for_device(
         builder
     };
     builder = builder.sample_rate(config.sample_rate.try_into().unwrap());
-
+    // Enable AAudio low-latency mode for reduced audio latency on Android
+    builder = builder.performance_mode(ndk::audio::AudioPerformanceMode::LowLatency);
     // Note: Buffer size validation is not needed - the native AAudio API validates buffer sizes
     // when `open_stream()` is called.
     match &config.buffer_size {
